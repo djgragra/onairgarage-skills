@@ -2,9 +2,9 @@
 name: dead-air-watchdog-guide
 description: Help for Dead Air Watchdog, the free OnAir Garage desktop app that listens to sound cards and Icecast/Shoutcast streams (up to 32 inputs), also watches network devices over SNMP (for example a DEVA DB8000 audio switch), and alerts by email, Telegram and HTTP when the level stays below a threshold or a device is not normal. Use when the user asks how to add inputs, add an SNMP device, set the silence threshold and time, use monitoring hours, frozen-audio alarms, micro-silences, compact view, wall display, heartbeat, alerts and their wording, backups and updates, or fix false alarms and other problems.
 version: 26.10.2
-app_version: 26.11.6
+app_version: 26.11.7
 status: to-validate
-last_verified: 2026-11-23
+last_verified: 2026-11-29
 ---
 
 ## When to use
@@ -14,7 +14,7 @@ last_verified: 2026-11-23
 - Watching a network device over SNMP (a DEVA DB8000 audio switch, or any device that gives a number): address, community, OID, normal values, names of the values, traps, "does not answer".
 - Backups, updates, install warnings, permissions.
 
-Do not use for: choosing a hardware silence sensor, loudness measurements (the app measures plain level), or HLS streams (not supported). Ask the version first: this skill follows 26.11.6. For general dead-air procedure see `dead-air-diagnostics`.
+Do not use for: choosing a hardware silence sensor, loudness measurements (the app measures plain level), or HLS streams (not supported). Ask the version first: this skill follows 26.11.7. For general dead-air procedure see `dead-air-diagnostics`.
 
 ## Ask first
 
@@ -23,7 +23,7 @@ Do not use for: choosing a hardware silence sensor, loudness measurements (the a
 3. Typical programme: music with crossfades, speech with pauses, long silences by design?
 4. Which alert channels are set up, and what `Send test` says. Never ask for passwords, tokens or webhook addresses.
 
-If the user's version is newer than 26.11.6, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/dead-air-watchdog-guide/.
+If the user's version is newer than 26.11.7, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/dead-air-watchdog-guide/.
 
 ## Procedure
 
@@ -70,10 +70,10 @@ If the user's version is newer than 26.11.6, say so before answering: this guide
 
 ## Sources
 
-- Dead Air Watchdog 26.11.6 manual (English, `docs/manual/manual.en.md`) and CHANGELOG from github.com/djgragra/dead-air-watchdog, read on 2026-11-23.
+- Dead Air Watchdog 26.11.7 manual (English, `docs/manual/manual.en.md`) and CHANGELOG from github.com/djgragra/dead-air-watchdog, read on 2026-11-29.
 
 ## Limits
 
 - Status is "to validate": written from the manual by an AI assistant, not yet reviewed by the author.
-- Tied to version 26.11.6. The SNMP input was tried on a real DEVA DB8000 by one user (polling, traps, email alerts); other devices (for example an Orban with its own OIDs) were not. It cannot see the user's inputs or network. Threshold and time are starting points to test on the real programme.
+- Tied to version 26.11.7. The SNMP input was tried on a real DEVA DB8000 by one user (polling, traps, email alerts); other devices (for example an Orban with its own OIDs) were not. It cannot see the user's inputs or network. Threshold and time are starting points to test on the real programme.
 - Not a replacement for a redundant, hardware-based silence detection where regulations or contracts require it.

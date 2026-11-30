@@ -107,6 +107,14 @@
       "description": "Help for G-Downloader, the free OnAir Garage desktop app for scheduled downloads (HTTP, FTP, local or network files) with dynamic file names, schedules, post-download actions and email/Telegram alerts. Use when the user asks how to set up a G-Downloader task, write placeholders such as {date:yyyyMMdd}, schedule or wait for a late file, set calendar exceptions, clean the destination folder, configure alerts, back up, update, or fix a problem."
     },
     {
+      "slug": "g-producer-guide",
+      "version": "26.11.1",
+      "app_version": "26.11.1",
+      "status": "draft",
+      "last_verified": "2026-11-30",
+      "description": "Help for G-Producer, the free OnAir Garage command-line and local web tool that assembles audio files into one WAV with overlap: an opening with a bed, a voice that changes at every run, a closing jingle. Use when the user asks how to build a recipe, what the element types (Opening + Bed, Vox, Element, Bed) do, how delays and total length are computed, how to replace the voice file (slots), set the bed level and fade, use CUT IN, MIX, cross-fade, loudness or the limiter, run it from another program (job and result files, exit codes), or fix a problem such as missing ffmpeg, a locked output or a peak warning."
+    },
+    {
       "slug": "g-timer-guide",
       "version": "26.10.2",
       "app_version": "2026.10.1",

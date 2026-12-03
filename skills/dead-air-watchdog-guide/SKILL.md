@@ -2,9 +2,9 @@
 name: dead-air-watchdog-guide
 description: Help for Dead Air Watchdog, the free OnAir Garage desktop app that listens to sound cards and Icecast/Shoutcast streams (up to 32 inputs), also watches network devices over SNMP (for example a DEVA DB8000 audio switch), and alerts by email, Telegram and HTTP when the level stays below a threshold or a device is not normal. Use when the user asks how to add inputs, add an SNMP device, set the silence threshold and time, use monitoring hours, frozen-audio alarms, micro-silences, compact view, wall display, heartbeat, alerts and their wording, backups and updates, or fix false alarms and other problems.
 version: 26.10.2
-app_version: 26.11.7
+app_version: 26.12.1
 status: to-validate
-last_verified: 2026-11-29
+last_verified: 2026-12-03
 ---
 
 ## When to use
@@ -14,7 +14,7 @@ last_verified: 2026-11-29
 - Watching a network device over SNMP (a DEVA DB8000 audio switch, or any device that gives a number): address, community, OID, normal values, names of the values, traps, "does not answer".
 - Backups, updates, install warnings, permissions.
 
-Do not use for: choosing a hardware silence sensor, loudness measurements (the app measures plain level), or HLS streams (not supported). Ask the version first: this skill follows 26.11.7. For general dead-air procedure see `dead-air-diagnostics`.
+Do not use for: choosing a hardware silence sensor, loudness measurements (the app measures plain level), or HLS streams (not supported). Ask the version first: this skill follows 26.12.1. For general dead-air procedure see `dead-air-diagnostics`.
 
 ## Ask first
 
@@ -23,7 +23,7 @@ Do not use for: choosing a hardware silence sensor, loudness measurements (the a
 3. Typical programme: music with crossfades, speech with pauses, long silences by design?
 4. Which alert channels are set up, and what `Send test` says. Never ask for passwords, tokens or webhook addresses.
 
-If the user's version is newer than 26.11.7, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/dead-air-watchdog-guide/.
+If the user's version is newer than 26.12.1, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/dead-air-watchdog-guide/.
 
 ## Procedure
 
@@ -37,7 +37,7 @@ If the user's version is newer than 26.11.7, say so before answering: this guide
 
 **Troubleshooting**
 - False alarms during speech: lower the threshold or raise `Alert after`.
-- Since 26.11.4 the sound cards and streams are read by a separate native audio engine (no more hidden browser windows). The app restarts it by itself; if it cannot start, a banner in the window says why. On Linux the missing system library `libasound2` is the usual cause: install it (Debian/Ubuntu `sudo apt install libasound2`, Ubuntu 24.04 and Debian 13 `libasound2t64`, Fedora `sudo dnf install alsa-lib`), then close and open the app.
+- Since 26.11.4 the sound cards and streams are read by a separate native audio engine (no more hidden browser windows). The app restarts it by itself; if it cannot start, a banner in the window says why. On Linux the missing system library `libasound2` is the usual cause: install it (Debian/Ubuntu `sudo apt install libasound2`, Ubuntu 24.04 and Debian 13 `libasound2t64`, Fedora `sudo dnf install alsa-lib`), then close and open the app. On **Windows**, versions 26.11.4 to 26.11.7 needed the Microsoft Visual C++ Redistributable (`VCRUNTIME140.dll`): on a PC without it the app opened but every input said "offline" with no audio, and nothing explained why (a quick test: run `dead-air-engine.exe` from the app's `resources\engine` folder in `cmd`; Windows says the DLL is missing). Fix: install https://aka.ms/vs/17/release/vc_redist.x64.exe, or update to 26.12.1 or later, where the engine carries its own runtime and, if a library is still missing, the red banner says so with that link.
 - On Linux there are two installers: the AppImage (make it executable with `chmod +x`; it needs FUSE, `libfuse2` or `libfuse2t64`) and, since 26.11.7, a `.deb` for Ubuntu, Debian and derivatives: `sudo apt install ./Dead-Air-Watchdog-<version>.deb` installs the app in the menu with the libraries it needs (`libasound2` included). `Start with the computer` did nothing on Linux before 26.11.7; from 26.11.7 the app writes `~/.config/autostart/dead-air-watchdog.desktop` itself (with `Start minimized` the window stays hidden at login). The entry is rewritten at every start, so a moved AppImage is picked up at the next start. A file with that name that the app did not write is never touched.
 - After updating from 26.11.3 settings and logos are kept and sound cards are found again by name: open `Settings, Inputs` once and check that each sound-card input shows its card (on macOS the first start may ask for the microphone again).
 - An input says "offline": device removed, stream down or engine stalled; the app reconnects by itself and counts it as dead air with cause offline.
@@ -70,10 +70,10 @@ If the user's version is newer than 26.11.7, say so before answering: this guide
 
 ## Sources
 
-- Dead Air Watchdog 26.11.7 manual (English, `docs/manual/manual.en.md`) and CHANGELOG from github.com/djgragra/dead-air-watchdog, read on 2026-11-29.
+- Dead Air Watchdog 26.12.1 manual (English, `docs/manual/manual.en.md`) and CHANGELOG from github.com/djgragra/dead-air-watchdog, read on 2026-12-03.
 
 ## Limits
 
 - Status is "to validate": written from the manual by an AI assistant, not yet reviewed by the author.
-- Tied to version 26.11.7. The SNMP input was tried on a real DEVA DB8000 by one user (polling, traps, email alerts); other devices (for example an Orban with its own OIDs) were not. It cannot see the user's inputs or network. Threshold and time are starting points to test on the real programme.
+- Tied to version 26.12.1. The SNMP input was tried on a real DEVA DB8000 by one user (polling, traps, email alerts); other devices (for example an Orban with its own OIDs) were not. It cannot see the user's inputs or network. Threshold and time are starting points to test on the real programme.
 - Not a replacement for a redundant, hardware-based silence detection where regulations or contracts require it.

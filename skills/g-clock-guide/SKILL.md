@@ -1,19 +1,20 @@
 ---
 name: g-clock-guide
-description: Help for G-Clock, the free OnAir Garage studio clock for radio presenters: 60-minute dial with stopsets and fixed events, news headlines from your own feeds, optional weather, On Air / Rec switch with a recording timer and programs, and an optional MicTime timer. Use when the user asks how to set stopsets, schedules or events, add feeds, use the REC timer and programs, run clock-only mode on a wall screen, set up the MicTime timer, back up, update, or fix a problem.
+description: Help for G-Clock, the free OnAir Garage studio clock for radio presenters: 60-minute dial with stopsets and fixed events, news headlines from your own feeds, optional weather, On Air / Rec switch with a recording timer and programs, optional studio lights (ON AIR, Mic Live, phone lines) and an optional MicTime timer. Use when the user asks how to set stopsets, schedules or events, add feeds, use the REC timer and programs, run clock-only mode on a wall screen, set up the studio lights, set up the MicTime timer, back up, update, or fix a problem.
 version: 26.10.2
-app_version: 26.10.6
+app_version: 26.12.1
 status: to-validate
-last_verified: 2026-10-29
+last_verified: 2026-12-08
 ---
 
 ## When to use
 
 - Configuring G-Clock: stopset minutes and schedules, fixed events, headlines, weather, buttons, logo.
 - Using the REC timer with programs and blocks, or the MicTime timer inside G-Clock.
+- Studio lights (ON AIR, Mic Live, phone lines, door bell) driven by a gamepad or USB joystick-buttons interface, a MIDI note or the MicTime audio level.
 - Install warnings, updates, backup, and common problems.
 
-Do not use for: the separate MicTime app (see `mictime-guide`) or for studio automation. Ask the version first: this skill follows 26.10.6.
+Do not use for: the separate MicTime app (see `mictime-guide`) or for studio automation. Ask the version first: this skill follows 26.12.1.
 
 ## Ask first
 
@@ -21,8 +22,9 @@ Do not use for: the separate MicTime app (see `mictime-guide`) or for studio aut
 2. What the screen is for (presenter desk, wall display, recording) and its aspect ratio (the app is made for 16:9).
 3. For timing questions: which minutes of the hour are ad breaks, news or jingles, and whether they differ by day and hour.
 4. For MicTime: which signal starts and stops the timer (MIDI message, key, audio level) and the exact behaviour seen.
+5. For the lights: what drives them (a USB joystick-buttons interface, a MIDI note, the audio level), what each light must say, and the operating system.
 
-If the user's version is newer than 26.10.6, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-clock-guide/.
+If the user's version is newer than 26.12.1, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-clock-guide/.
 
 ## Procedure
 
@@ -39,12 +41,16 @@ If the user's version is newer than 26.10.6, say so before answering: this guide
 
 **MicTime timer inside G-Clock** (Settings, MicTime, off by default): the first signal starts the count, the next stops it, the total stays on screen for a few seconds and the timer returns to zero. Signals: a MIDI message (choose the input; `Learn` to assign; monitor of incoming messages), a key (global or with the window in front), or the level of an audio input (threshold and hold time; needs the microphone permission; audio is never recorded or sent). Limits can come from a program of steps (up to 8 programs of 40 steps). While it is off, nothing is listened to.
 
+**Studio lights** (Settings, Lights, off by default): lights on the Dashboard for ON AIR, Mic Live, phone lines or a door bell, up to 12. Switch the feature on, then add a light and give it a text, an optional text shown while it is off, an icon (none, dot, microphone, phone, bell) and a colour (nine to choose from; the off colour can differ, otherwise the same colour is shown dimmed). Layout: beside the dial, below it, or lights only (no dial, for a small screen above a door). Each light has one source: a gamepad button (a USB joystick-buttons interface shows up as a gamepad: press `Choose`, then the button, or type the button number), a MIDI note or controller (`Learn`; a program change cannot drive a light), the MicTime audio level, or nothing (a fixed message). `Invert` is for a contact that is closed while the light must be off; `Test` shows the light on without the input; a live ON/OFF chip in Settings shows what the input is doing. Nothing is listened to while the lights are off. Texts are shown as typed, not in capitals.
+
 **Troubleshooting**
 1. No headlines: add an https feed; check the pill in the header.
 2. MIDI message does not arrive: open the monitor in Settings, MicTime, and press `Learn` again; choose the right input.
 3. Times look wrong: the clock follows the computer's clock and the time zone chosen in Settings, General; keep the computer synchronised.
 4. macOS "damaged / cannot be opened": System Settings, Privacy & Security, Open Anyway; for an earlier version run `xattr -cr "/Applications/G-Clock.app" && codesign --force --deep -s - "/Applications/G-Clock.app"`. Windows SmartScreen: More info, Run anyway. Linux: `chmod +x` the AppImage, `libfuse2` if needed.
 5. Update checksum mismatch: the file was deleted; retry or download by hand.
+6. A light does not follow its button: check the live ON/OFF chip in Settings, Lights; if it never changes, press `Choose` again and press the button (some interfaces list the same name twice: with `Any gamepad` all of them are read); if it is always the wrong way round, switch on `Invert`. After unplugging and plugging the interface back in the lights recover by themselves.
+7. MIDI lights do nothing: the MIDI permission is only asked while the lights are on; switch them on first, then use `Learn`.
 
 **Backup and update**: Settings, Backup, Export saves everything (including MicTime timer settings) as `g-clock-backup-YYYY-MM-DD.json`; import can replace everything or add only what is missing. The file holds no passwords or keys. Updates are offered with a banner, checked against `SHA256SUMS.txt`, and installed only on a click.
 
@@ -57,10 +63,11 @@ If the user's version is newer than 26.10.6, say so before answering: this guide
 
 ## Sources
 
-- G-Clock 26.10.6 manual (English, `docs/manual/manual.en.md`) from github.com/djgragra/g-clock, read on 2026-10-29. The MicTime timer's MIDI specification is in the mictime repository (`docs/MIDI-SPEC.md`).
+- G-Clock 26.12.1 manual (English, `docs/manual/manual.en.md`) from github.com/djgragra/g-clock, read on 2026-12-08. The MicTime timer's MIDI specification is in the mictime repository (`docs/MIDI-SPEC.md`).
 
 ## Limits
 
 - Status is "to validate": written from the manual by an AI assistant, not yet reviewed by the author.
-- Tied to version 26.10.6. It cannot see the user's configuration.
+- Tied to version 26.12.1. It cannot see the user's configuration.
+- The lights were tried with a USB joystick-buttons interface on Windows 10 and with simulated gamepad and MIDI input on Linux; real MIDI equipment, macOS and a wall screen were not tried.
 - Fixed event times are wall-clock times: a change of summer time moves nothing.

@@ -101,10 +101,10 @@
     {
       "slug": "g-downloader-guide",
       "version": "26.10.2",
-      "app_version": "26.10.5",
+      "app_version": "26.12.1",
       "status": "to-validate",
-      "last_verified": "2026-11-11",
-      "description": "Help for G-Downloader, the free OnAir Garage desktop app for scheduled downloads (HTTP, FTP, local or network files) with dynamic file names, schedules, post-download actions and email/Telegram alerts. Use when the user asks how to set up a G-Downloader task, write placeholders such as {date:yyyyMMdd}, schedule or wait for a late file, set calendar exceptions, clean the destination folder, configure alerts, back up, update, or fix a problem."
+      "last_verified": "2026-12-08",
+      "description": "Help for G-Downloader, the free OnAir Garage desktop app for scheduled downloads (HTTP, FTP, local or network files) with dynamic file names, schedules, post-download actions and email/Telegram alerts. Use when the user asks how to set up a G-Downloader task, write placeholders such as {date:yyyyMMdd}, schedule or wait for a late file, set calendar exceptions or red days (holidays), clean the destination folder, configure alerts, back up, update, or fix a problem."
     },
     {
       "slug": "g-timer-guide",

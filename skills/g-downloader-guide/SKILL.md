@@ -1,10 +1,10 @@
 ---
 name: g-downloader-guide
-description: Help for G-Downloader, the free OnAir Garage desktop app for scheduled downloads (HTTP, FTP, local or network files) with dynamic file names, schedules, post-download actions and email/Telegram alerts. Use when the user asks how to set up a G-Downloader task, write placeholders such as {date:yyyyMMdd}, schedule or wait for a late file, set calendar exceptions, clean the destination folder, configure alerts, back up, update, or fix a problem.
+description: Help for G-Downloader, the free OnAir Garage desktop app for scheduled downloads (HTTP, FTP, local or network files) with dynamic file names, schedules, post-download actions and email/Telegram alerts. Use when the user asks how to set up a G-Downloader task, write placeholders such as {date:yyyyMMdd}, schedule or wait for a late file, set calendar exceptions or red days (holidays), clean the destination folder, configure alerts, back up, update, or fix a problem.
 version: 26.10.2
-app_version: 26.10.5
+app_version: 26.12.1
 status: to-validate
-last_verified: 2026-11-11
+last_verified: 2026-12-08
 ---
 
 ## When to use
@@ -14,16 +14,16 @@ last_verified: 2026-11-11
 - A download that does not start, fails, saves an error page, or arrives late.
 - Install warnings, updates, backup and moving to another computer.
 
-Do not use for: other download tools, the server's own configuration, or features of versions other than the one the user runs (ask the version first). Ask the version first: this skill follows 26.10.5.
+Do not use for: other download tools, the server's own configuration, or features of versions other than the one the user runs (ask the version first). Ask the version first: this skill follows 26.12.1.
 
 ## Ask first
 
 1. G-Downloader version (Settings, Help & About) and operating system (Windows, macOS Intel or Apple Silicon, Linux).
 2. Source type: web (GET or POST, authentication), FTP/FTPS, or local/network file; is the file name fixed or does it contain date, hour or a wildcard?
-3. What should happen and when (schedule type, time zone or daylight-saving effects, holidays).
+3. What should happen and when (schedule type, time zone or daylight-saving effects, holidays: which agencies change their timetable on a public holiday).
 4. The exact message in the console or the history, if something fails. Never ask for passwords or tokens: ask for the message only, with secrets removed.
 
-If the user's version is newer than 26.10.5, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-downloader-guide/.
+If the user's version is newer than 26.12.1, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-downloader-guide/.
 
 ## Procedure
 
@@ -40,7 +40,11 @@ If the user's version is newer than 26.10.5, say so before answering: this guide
 
 **A file whose name is not known in advance**: use `*` in the file name for FTP and local files (never in the folder, never for web addresses). The newest match is taken and never the same file twice.
 
-**Holidays**: Calendar exceptions in the task: skip a day or a range, or treat the day as another weekday. A skipped day is not an error and sends no alert.
+**Holidays (red days)**: some agencies send their Sunday timetable on public holidays. Two tools:
+- *Red days* (from 26.12.1): Settings, Alerts, Red days: choose the calendar (Italy, Spain, Automatic from the app language, or None for only your own days), untick the days that do not matter, add your own days (one-off or every year). In each task, the `Red days` card: no rule, follow another weekday's timetable (usually Sunday) or skip; `Apply to several tasks...` gives the rule to a whole category, so only the agency that follows the holidays is set. The task then follows the calendar by itself every year. Only the listed countries are built in.
+- *Calendar exceptions* in the task: skip a day or a range, or treat the day as another weekday, written by hand; an exception for the same day always wins over the Red days rule.
+A skipped day is not an error and sends no alert.
+**Advance notice**: some days before each red day (7 by default, and again the day before) the app sends an email, a Telegram message, a computer notification and shows a banner. It lists the tasks already set and those with a download that day and no rule: the reminder to ask those agencies what they will do. Settings, Alerts, Red days: days in advance, switches, `Send a test notice`. A holiday falling on a Sunday is not announced. If a download ran with weekday hours on a holiday: the task has no Red days rule or the day is not in the calendar.
 
 **Troubleshooting order**
 1. The app must be running (tray icon). Closing the window keeps it running; quit from the tray menu. Schedules do not catch up if the app was off: turn on the missed-schedules warning (Settings, Reliability).
@@ -71,13 +75,13 @@ If the user's version is newer than 26.10.5, say so before answering: this guide
 
 ## Sources
 
-- G-Downloader 26.10.5 user manual (English, `docs/manual/content_en.py`) and README, from the public repository github.com/djgragra/g-downloader, read on 2026-10-29. Everything above comes from them.
+- G-Downloader 26.12.1 user manual (English, `docs/manual/content_en.py`) and README, from the public repository github.com/djgragra/g-downloader, read on 2026-12-08. Everything above comes from them.
 - The most recent manual is attached to each release as PDF in English, Italian and Spanish; the app's page is at onairgarage.com.
 
 ## Limits
 
 - Status is "to validate": written from the manual by an AI assistant, not yet reviewed by the author.
-- It is tied to version 26.10.5. Later versions can change menus and behaviour: check the version, then the current manual.
+- It is tied to version 26.12.1. Later versions can change menus and behaviour: check the version, then the current manual.
 - It cannot see the user's task files, network or server. Do not ask for or paste passwords, tokens or stream keys.
 - Running programs from actions executes commands on the user's computer: tell the user to import only task files they trust.
 - Windows, macOS and Linux behaviour was not tested by this skill.

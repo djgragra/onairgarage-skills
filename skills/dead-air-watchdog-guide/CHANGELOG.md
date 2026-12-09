@@ -1,6 +1,7 @@
 # Changelog - dead-air-watchdog-guide
 
-## Unreleased - 2026-12-03
+## Unreleased - 2026-12-09
+- Follows app 26.12.2: in the wall display, by station, a click puts one station in focus (only its streams, a bar with `← All stations`, the others as chips), it ends by itself after a time (setting) or when another station goes into dead air. Status: to validate.
 - Follows app 26.12.1: the Windows engine no longer needs the Visual C++ Redistributable (26.11.4 to 26.11.7 showed every input offline on a PC without it), and the banner explains a missing library. Status: to validate.
 - Follows app 26.11.7: `Start with the computer` now works on Linux (the app writes the autostart entry itself) and there is a `.deb` package next to the AppImage. Status: to validate.
 - Follows app 26.11.6: the alarm sound that calms down by itself, silencing it from the tray, a key combination or Telegram, and the clearer "repeat the message" field. Status: to validate.

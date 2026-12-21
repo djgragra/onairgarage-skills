@@ -1,8 +1,8 @@
 ---
 name: g-producer-guide
 description: Help for G-Producer, the free OnAir Garage command-line and local web tool that assembles audio files into one WAV with overlap: an opening with a bed, a voice that changes at every run, a closing jingle. Use when the user asks how to build a show, what the element types (Opening + Bed, Vox, Element, Bed) do, how delays and total length are computed, how to replace the voice file (slots), set the bed level and fade, use CUT IN, MIX, cross-fade, loudness or the limiter, run it from another program (job and result files, exit codes), or fix a problem such as missing ffmpeg, a locked output or a peak warning.
-version: 26.12.3
-app_version: 26.12.2
+version: 26.12.4
+app_version: 26.12.3
 status: draft
 last_verified: 2026-12-21
 ---
@@ -14,7 +14,7 @@ last_verified: 2026-12-21
 - Running G-Producer from the command line or from another program (a download manager, a script, a portal): simple mode, job and result files, exit codes, stopping a run.
 - Problems: ffmpeg not found, a slot without a file, an output that is "locked", a peak warning, a bed too loud or too soft.
 
-Do not use for: the configuration of a specific playout system (G-Producer does not talk to any yet), for editing or restoring audio, or for advice on rights to broadcast. Ask the version first: this skill follows 26.12.2.
+Do not use for: the configuration of a specific playout system (G-Producer does not talk to any yet), for editing or restoring audio, or for advice on rights to broadcast. Ask the version first: this skill follows 26.12.3.
 
 ## Ask first
 
@@ -22,12 +22,12 @@ Do not use for: the configuration of a specific playout system (G-Producer does 
 2. What the show has to make: which fixed pieces (opening with bed, jingle), what changes every time (the voice), whether a bed runs under the voice.
 3. The exact message or error code, if something fails (the result file has a stable code such as `INPUT_MISSING`). Never ask for passwords, tokens or file contents.
 
-If the user's version is newer than 26.12.2, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-producer-guide/.
+If the user's version is newer than 26.12.3, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-producer-guide/.
 
 ## Procedure
 
-1. **Install**: unpack the archive for the system (one program, `g-producer`, `g-producer.exe` on Windows), install **ffmpeg and ffprobe** (not included), run `g-producer doctor`: it prints the ffmpeg version and a line per required filter. If ffmpeg is not on the PATH set `FFMPEG_PATH` or `"ffmpeg": { "path": "…" }` in the configuration.
-2. **Start the page**: `g-producer serve --config config.json`, then open the address it prints (normally `http://127.0.0.1:4710/`). It listens only on the user's own computer. The page is in English, Italiano, Español.
+1. **Install**: download the installer for the system from the release page (`G-Producer-Setup-<version>.exe` for Windows, `.dmg` for Mac, `.AppImage` for Linux) and open **G-Producer**: it is a normal window with a tray icon, and it updates itself from Settings, Updates. Install **ffmpeg and ffprobe** too (not included). For servers there is also the command-line program (`G-Producer-CLI-<version>-<system>`, one file, no window): `g-producer doctor` prints the ffmpeg version and  it prints the ffmpeg version and a line per required filter. If ffmpeg is not on the PATH set `FFMPEG_PATH` or `"ffmpeg": { "path": "…" }` in the configuration.
+2. **Start the page** (command-line program only; the desktop app shows it in its own window): `g-producer serve --config config.json`, then open the address it prints (normally `http://127.0.0.1:4710/`). It listens only on the user's own computer. The page is in English, Italiano, Español.
 3. **Add a show** (Add) and its elements in playing order. Types: **Opening + Bed** (one file: an opening then its bed; its CUT OUT is the mark where the voice enters), **Vox** (the voice, usually a new file each run; start and end are measured automatically), **Element** (a fixed jingle or closing, enters when the previous one hands off), **Bed** (music under the voices; fades out when the last voice ends; can repeat), **Free** (plays whole from a start the user chooses, `startsAt`; takes no part in the hand-offs and lengthens the result only if it ends last). An **Element** can start earlier or later than where the previous one hands off ("Start earlier / later", `offsetMs`; never before 0). Both can be dragged on the timeline.
 4. **Choose the files** (Browse… lists the folders of the computer) and, for an element whose file changes, give it a **slot name** (for example `vox`). The file in the show is the default; a slot is replaced at run time with `--input vox=file.wav` or in "Files for this run".
 5. **Set the points**: CUT OUT of the opening (where the voice enters) and of the jingle. Drag the markers in the **Waveform** of the element, or type times (`ms`, `1.5`, `01:02.500`). **Suggest from silence** proposes the start and end of the sound; nothing changes until a button is clicked.
@@ -71,7 +71,7 @@ If the user's version is newer than 26.12.2, say so before answering: this guide
 
 ## Limits
 
-- Status is "draft": written from the manual by an AI assistant, not yet reviewed by the author. Tied to version 26.12.2.
+- Status is "draft": written from the manual by an AI assistant, not yet reviewed by the author. Tied to version 26.12.3.
 - It cannot see the user's files, ffmpeg or playout system. Zenon Media is the only playout system supported (optional; the database part was checked against one real archive).
 - The level of the bed, the fades, the cross-fade, the limiter and the loudness were measured on synthetic audio, not listened to on real programme material: tell the user to listen before relying on them. Silence detection was tested on clean tones, not on speech with background noise.
 - It gives no legal advice: a file that is free to download is not necessarily free to broadcast.

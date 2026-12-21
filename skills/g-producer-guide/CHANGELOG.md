@@ -9,3 +9,6 @@
 
 ## 26.12.3 - 2026-12-21
 - Wording: "show" instead of "recipe" everywhere in the guide, as in the app and the manual. The technical name `recipe` stays only in `--recipe` and in the job file.
+
+## 26.12.4 - 2026-12-21
+- App 26.12.3: the release carries the desktop installers (exe, dmg, AppImage); the guide's install step now starts from the installer and keeps the command-line program (`G-Producer-CLI-…`) for servers.

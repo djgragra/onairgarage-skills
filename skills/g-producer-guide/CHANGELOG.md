@@ -6,3 +6,6 @@
 
 ## 26.12.2 - 2026-12-21
 - App 26.12.2: saving into a Zenon Media item by ID (replace with a kept copy, three new error codes); Settings has an Alerts tab; Help & About links the manual and has Check for updates.
+
+## 26.12.3 - 2026-12-21
+- Wording: "show" instead of "recipe" everywhere in the guide, as in the app and the manual. The technical name `recipe` stays only in `--recipe` and in the job file.

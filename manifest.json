@@ -17,8 +17,8 @@
     },
     {
       "slug": "audio-monitor-router-guide",
-      "version": "26.12.1",
-      "app_version": "26.12.2",
+      "version": "26.12.2",
+      "app_version": "26.12.3",
       "status": "to-validate",
       "last_verified": "2026-12-22",
       "description": "Help for Audio Monitor Router, the free OnAir Garage Windows app that works as a routing matrix for the audio devices of the computer: choose which input you hear on which output, with volume, channel buttons and level meters, including the receive pairs of Dante Virtual Soundcard. Use when the user asks how to route an input to headphones or monitors, use the matrix, LISTEN, mono and L/R buttons, signal speakers, latency settings, hiding devices, custom names, updating the app, exporting or importing the configuration (backup), or fix no sound, clicks or missing devices."
@@ -61,10 +61,10 @@
     },
     {
       "slug": "dead-air-watchdog-guide",
-      "version": "26.10.2",
-      "app_version": "26.12.2",
+      "version": "26.12.1",
+      "app_version": "26.12.4",
       "status": "to-validate",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-22",
       "description": "Help for Dead Air Watchdog, the free OnAir Garage desktop app that listens to sound cards and Icecast/Shoutcast streams (up to 32 inputs), also watches network devices over SNMP (for example a DEVA DB8000 audio switch), and alerts by email, Telegram and HTTP when the level stays below a threshold or a device is not normal. Use when the user asks how to add inputs, add an SNMP device, set the silence threshold and time, use monitoring hours, frozen-audio alarms, micro-silences, compact view, wall display, heartbeat, alerts and their wording, backups and updates, or fix false alarms and other problems."
     },
     {
@@ -84,10 +84,10 @@
     },
     {
       "slug": "flowcast-guide",
-      "version": "26.10.2",
-      "app_version": "26.12.1",
+      "version": "26.12.1",
+      "app_version": "26.12.2",
       "status": "to-validate",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "description": "Help for FlowCast, the free OnAir Garage desktop app that produces and delivers radio shows: it picks up exported audio files, converts and joins them with FFmpeg, and delivers by FTP, local folder and archive on a schedule, with email and Telegram alerts. Use when the user asks how to set up a FlowCast show, install FFmpeg, schedule, use the \"check for updates\" box on sources, set FTP bookmarks, understand alerts, back up, update, or fix a problem."
     },
     {
@@ -108,10 +108,10 @@
     },
     {
       "slug": "g-producer-guide",
-      "version": "26.12.4",
-      "app_version": "26.12.3",
+      "version": "26.12.5",
+      "app_version": "26.12.5",
       "status": "draft",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "description": "Help for G-Producer, the free OnAir Garage command-line and local web tool that assembles audio files into one WAV with overlap: an opening with a bed, a voice that changes at every run, a closing jingle. Use when the user asks how to build a show, what the element types (Opening + Bed, Vox, Element, Bed) do, how delays and total length are computed, how to replace the voice file (slots), set the bed level and fade, use CUT IN, MIX, cross-fade, loudness or the limiter, run it from another program (job and result files, exit codes), or fix a problem such as missing ffmpeg, a locked output or a peak warning."
     },
     {

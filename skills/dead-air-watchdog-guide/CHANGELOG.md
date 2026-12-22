@@ -1,5 +1,8 @@
 # Changelog - dead-air-watchdog-guide
 
+## 26.12.1 - 2026-12-22
+- Follows app 26.12.4: the closing message has a `Don't show this message again` tick and Settings, General has a switch for it. Status: to validate.
+
 ## Unreleased - 2026-12-09
 - Follows app 26.12.2: in the wall display, by station, a click puts one station in focus (only its streams, a bar with `← All stations`, the others as chips), it ends by itself after a time (setting) or when another station goes into dead air. Status: to validate.
 - Follows app 26.12.1: the Windows engine no longer needs the Visual C++ Redistributable (26.11.4 to 26.11.7 showed every input offline on a PC without it), and the banner explains a missing library. Status: to validate.

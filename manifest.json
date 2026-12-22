@@ -198,11 +198,11 @@
     },
     {
       "slug": "ticker-feed-builder-guide",
-      "version": "26.10.2",
-      "app_version": "26.10.12",
+      "version": "26.12.1",
+      "app_version": "26.12.3",
       "status": "to-validate",
-      "last_verified": "2026-10-29",
-      "description": "Help for Ticker Feed Builder, the free OnAir Garage desktop app that downloads RSS feeds on a schedule and turns each into numbered text lines and JPG images for TV tickers and playout graphics. Use when the user asks how to create profiles and feeds, test a feed, filter or change stories, set schedules and time windows, configure the output format and file names, set alerts and the frozen-feed alert, use headless mode, back up, update, or fix a problem."
+      "last_verified": "2026-12-22",
+      "description": "Help for Ticker Feed Builder, the free OnAir Garage desktop app that downloads RSS feeds on a schedule and turns each into numbered text lines and JPG images for TV tickers and playout graphics. Use when the user asks how to create profiles and feeds, test a feed, filter or change stories, set schedules and time windows, configure the output format and file names, set alerts and the frozen-feed alert, use a backup feed or the age limit (reserve text), use headless mode, back up, update, or fix a problem."
     }
   ]
 }

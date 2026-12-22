@@ -1,10 +1,10 @@
 ---
 name: g-producer-guide
 description: Help for G-Producer, the free OnAir Garage command-line and local web tool that assembles audio files into one WAV with overlap: an opening with a bed, a voice that changes at every run, a closing jingle. Use when the user asks how to build a show, what the element types (Opening + Bed, Vox, Element, Bed) do, how delays and total length are computed, how to replace the voice file (slots), set the bed level and fade, use CUT IN, MIX, cross-fade, loudness or the limiter, run it from another program (job and result files, exit codes), or fix a problem such as missing ffmpeg, a locked output or a peak warning.
-version: 26.12.4
-app_version: 26.12.3
+version: 26.12.5
+app_version: 26.12.5
 status: draft
-last_verified: 2026-12-21
+last_verified: 2026-12-22
 ---
 
 ## When to use
@@ -14,7 +14,7 @@ last_verified: 2026-12-21
 - Running G-Producer from the command line or from another program (a download manager, a script, a portal): simple mode, job and result files, exit codes, stopping a run.
 - Problems: ffmpeg not found, a slot without a file, an output that is "locked", a peak warning, a bed too loud or too soft.
 
-Do not use for: the configuration of a specific playout system (G-Producer does not talk to any yet), for editing or restoring audio, or for advice on rights to broadcast. Ask the version first: this skill follows 26.12.3.
+Do not use for: the configuration of a specific playout system (G-Producer does not talk to any yet), for editing or restoring audio, or for advice on rights to broadcast. Ask the version first: this skill follows 26.12.5.
 
 ## Ask first
 
@@ -22,7 +22,7 @@ Do not use for: the configuration of a specific playout system (G-Producer does 
 2. What the show has to make: which fixed pieces (opening with bed, jingle), what changes every time (the voice), whether a bed runs under the voice.
 3. The exact message or error code, if something fails (the result file has a stable code such as `INPUT_MISSING`). Never ask for passwords, tokens or file contents.
 
-If the user's version is newer than 26.12.3, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-producer-guide/.
+If the user's version is newer than 26.12.5, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/g-producer-guide/.
 
 ## Procedure
 
@@ -58,6 +58,8 @@ If the user's version is newer than 26.12.3, say so before answering: this guide
 - The timeline says a file is needed for a slot: give the voice file in "Files for this run".
 - A bed is shorter than the voices: tick "repeat the file".
 - First start warnings: Windows "protected your PC": More info, Run anyway; macOS (signed ad hoc): System Settings, Privacy & Security, Open Anyway; Linux: `chmod +x g-producer`.
+
+Closing the window keeps the app running in the tray: a message box says so at every close until `Don't show this message again` is ticked; a switch in Settings, General brings it back. This needs `Closing the window keeps G-Producer running in the tray` to be on; the switch text is `When I close the window, tell me that G-Producer keeps running in the tray`.
 
 ## Reference
 

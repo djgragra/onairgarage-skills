@@ -1,10 +1,10 @@
 ---
 name: flowcast-guide
 description: Help for FlowCast, the free OnAir Garage desktop app that produces and delivers radio shows: it picks up exported audio files, converts and joins them with FFmpeg, and delivers by FTP, local folder and archive on a schedule, with email and Telegram alerts. Use when the user asks how to set up a FlowCast show, install FFmpeg, schedule, use the "check for updates" box on sources, set FTP bookmarks, understand alerts, back up, update, or fix a problem.
-version: 26.10.2
-app_version: 26.12.1
+version: 26.12.1
+app_version: 26.12.2
 status: to-validate
-last_verified: 2026-12-21
+last_verified: 2026-12-22
 ---
 
 ## When to use
@@ -13,7 +13,7 @@ last_verified: 2026-12-21
 - FFmpeg problems (not found, unknown encoder, OGG or MP3 unavailable).
 - Alerts (email, Telegram, recovery, summary), backups, updates, install warnings.
 
-Do not use for: other automation tools, the FTP server's own setup, or audio editing questions. Ask the version first: this skill follows 26.12.1.
+Do not use for: other automation tools, the FTP server's own setup, or audio editing questions. Ask the version first: this skill follows 26.12.2.
 
 ## Ask first
 
@@ -22,7 +22,7 @@ Do not use for: other automation tools, the FTP server's own setup, or audio edi
 3. Output format and bitrate; is FFmpeg installed and what does `Test` next to the FFmpeg path say?
 4. The exact message in the show's Log tab or the console. Never ask for passwords or tokens.
 
-If the user's version is newer than 26.12.1, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/flowcast-guide/.
+If the user's version is newer than 26.12.2, say so before answering: this guide may not cover what changed, so mark what may be out of date and point to the latest guide at https://onairgarage.com/tools/flowcast-guide/.
 
 ## Procedure
 
@@ -54,6 +54,8 @@ A show is produced only when all the checked files are newer than the last produ
 **Alerts**: email on error, on a source not updated for 3 consecutive runs, and a recovery message; Telegram with your own bot. Each alert is tried right away, after 10 seconds and after 60 seconds. Summary (off by default) lists what each show did in the last 24 hours or 7 days.
 
 **Backup and update**: Settings, Backup, Export all (secrets left out unless the box is ticked; a red warning appears when it is). Export before every update. `Download and install` verifies the SHA-256; `Close and install` makes a safety copy first and refuses while a show is in production.
+
+Closing the window keeps the app running in the tray: a message box says so at every close until `Don't show this message again` is ticked; the switch `When I close the window, tell me that the app keeps running in the tray` in Settings, General brings it back. The box appears only when X sends the app to the tray (`When pressing X (close button)` in Settings, General); to quit completely use Quit in the tray menu.
 
 ## Reference
 

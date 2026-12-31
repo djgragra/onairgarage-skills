@@ -1,5 +1,8 @@
 # Changelog - dead-air-watchdog-guide
 
+## 26.12.2 - 2026-12-31
+- Follows app 26.12.5: the email error says what to change when port and TLS do not match. Status: to validate.
+
 ## 26.12.1 - 2026-12-22
 - Follows app 26.12.4: the closing message has a `Don't show this message again` tick and Settings, General has a switch for it. Status: to validate.
 

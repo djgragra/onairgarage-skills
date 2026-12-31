@@ -1,5 +1,8 @@
 # Changelog - g-producer-guide
 
+## 26.12.6 - 2026-12-31
+- Follows app 26.12.6: network access with password, shortcut with `/config=`, the installed app answers `run`, Copy downloader command. Status: draft.
+
 ## 26.12.5 - 2026-12-22
 - Follows app 26.12.5: the closing message has a `Don't show this message again` tick and Settings, General has a switch for it. Status: to validate.
 
